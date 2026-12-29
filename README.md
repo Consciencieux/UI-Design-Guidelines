@@ -21,6 +21,10 @@ python3 scripts/package_skills.py build   # 构建并验证三个安装包
 
 产物在 `dist/` 下：可直接安装的目录 `dist/ui-design-audit/`、`dist/ui-design-guide/`、`dist/ui-design-guidelines/`，以及对应的 `.zip` 压缩包。构建已在源码、暂存目录和解压后的 zip 三层通过路径、锚点、编号唯一和不含 `docs/` 校验。
 
+## 发布
+
+将本次变更归档至 [CHANGELOG.md](CHANGELOG.md) 的对应版本章节，再推送 `vMAJOR.MINOR.PATCH` 格式的标签。[Release 工作流](.github/workflows/release.yml) 校验并构建三个安装包，将带版本号的 ZIP 上传至 GitHub Release；预发布标签自动标记为 prerelease。
+
 ## 安装
 
 将 `.zip` 解压（zip 内顶层即为对应技能文件夹），或直接把 `dist/` 下同名目录复制到技能目录：
