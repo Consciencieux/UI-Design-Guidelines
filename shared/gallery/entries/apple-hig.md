@@ -1,0 +1,12 @@
+# Apple Human Interface Guidelines
+
+- **来源与出处**：Apple 官方 Human Interface Guidelines，[主页](https://developer.apple.com/design/human-interface-guidelines)（[Getting started](https://developer.apple.com/design/human-interface-guidelines/getting-started)）
+- **适用任务与界面类别**：产品 UI——iOS、iPadOS、macOS、tvOS、visionOS、watchOS 原生应用与游戏；原生窗口与导航外框、工具栏、侧栏、标签页、列表表格、材质、图标与深色模式。
+- **图像资源**：外部官方来源，不随包分发（版权归 Apple）；原图见下列章节页面内的控件规范配图、Dark Mode 对照图与尺寸标注图。
+- **该翻哪一章**：
+  1. 总类与焦点可访问性：[Foundations](https://developer.apple.com/design/human-interface-guidelines/foundations)、[Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility)、[Patterns](https://developer.apple.com/design/human-interface-guidelines/patterns)、[Inputs](https://developer.apple.com/design/human-interface-guidelines/inputs)
+  2. 基础要素：[Color](https://developer.apple.com/design/human-interface-guidelines/color)、[Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode)、[Typography](https://developer.apple.com/design/human-interface-guidelines/typography)、[Materials](https://developer.apple.com/design/human-interface-guidelines/materials)、[Layout](https://developer.apple.com/design/human-interface-guidelines/layout)、[Icons](https://developer.apple.com/design/human-interface-guidelines/icons)、[App Icons](https://developer.apple.com/design/human-interface-guidelines/app-icons)
+  3. 组件与容器：[Components](https://developer.apple.com/design/human-interface-guidelines/components)、[Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons)、[Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars)、[Sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars)、[Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars)、[Lists and tables](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables)
+  4. 平台分章：[Platforms](https://developer.apple.com/design/human-interface-guidelines/platforms)、[Designing for macOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos)、[Designing for iOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios)
+- **Guide 引用位置**：先读第 4 项对应平台章，再读第 1–2 项当前涉及的基础要素与第 3 项具体控件原页；对照原页组件结构与配图，不把 HIG 压成“大圆角+毛玻璃”标签，也不把示例数值当全局配方。
+- **Audit 引用位置**：第 2、3 项对应章节核对色彩角色、Dark Mode 分层、材质与按钮/工具栏用法；第 1 项 Accessibility 核对键盘焦点可见性。

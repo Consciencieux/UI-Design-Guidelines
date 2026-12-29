@@ -2,7 +2,7 @@
 
 维护时用这份文件确定角色职责、文件所有权、加载规则、操作交接、引用与安装布局。执行时的角色选择与文件加载以各角色入口为准。具体审美判断定义在 `shared/standards/`，观察与比较方法定义在各角色的 `references/`，本文不存放具体审美条款。
 
-当前仓库先交付可独立运行的 [Audit](../skills/ui-design-audit/SKILL.md)。根协调入口、Guide 与参考库按建设进度接入，已交付的角色不得依赖尚未交付的文件。
+当前仓库交付根协调入口 [SKILL.md](../SKILL.md)、[Audit](../skills/ui-design-audit/SKILL.md)、[Guide](../skills/ui-design-guide/SKILL.md) 以及一手设计原件索引。各入口均可直接启动，且只依赖已交付的运行时文件。
 
 <a id="ownership"></a>
 ## 角色与职责所有权
@@ -18,12 +18,12 @@
 
 | 所有者 | 负责什么 | 使用者 |
 | --- | --- | --- |
-| 根目录 `SKILL.md`（待建） | 角色选择、任务衔接与结束条件 | 组合入口 |
+| 根目录 `SKILL.md` | 角色选择、任务衔接与结束条件 | 组合入口 |
 | `skills/ui-design-audit/SKILL.md` | 只读审查入口、加载表与输出范围 | Audit |
-| `skills/ui-design-guide/SKILL.md`（待建） | 构思、参考理解、实现与修订入口及加载表 | Guide |
+| `skills/ui-design-guide/SKILL.md` | 构思、参考理解、实现与修订入口及加载表 | Guide |
 | 各角色的 `references/` | 所属角色的观察、辨误、比较、裁决方法，或构思、实现与修订方法 | 所属角色 |
 | `shared/standards/` | 两个角色共同使用的判断定义、成立条件与边界情形 | 两个角色按入口加载表读取 |
-| `shared/gallery/`（待建） | 按需检索的作品与风格参考条目及图像资源 | 两个角色按入口条件读取 |
+| `shared/gallery/` | `index.md` 索引与 `entries/` 参考条目（以及可选的随包图像资源） | 两个角色按入口条件读取 |
 | `docs/` | 架构取舍与研究材料，供维护者使用 | 维护者，不作运行时依赖 |
 
 同一判断按其改变的设计决定归属并在唯一位置定义一次，其他文件只通过锚点引用。只有对象或媒介确实改变判断的适用条件时才补充差异文件。研究目录、历史项目名和风格名称不直接生成标准文件。
@@ -50,14 +50,16 @@
 
 **“比较这一稿和参考作品或上一版的差别”**：进入 Audit，除常规审查行外命中参考与版本比较条件行，读取比较参考方法。核对基准版本与待审版本，按请求指定范围给出诊断。
 
-**后续 Guide 接入**：从零设计、按参考实现、局部修改与重做分别对应 Guide 入口的操作行，再按对象补条件行。普通局部修订由 Guide 自行核对受影响范围，只有请求包含独立审查或“检查并修改”时才切换到 Audit。
+**设计、实现与修订**：从零设计、按参考实现、局部修改与重做分别对应 Guide 入口的操作行，再按对象补条件行。普通局部修订由 Guide 自行核对受影响范围，只有请求包含独立审查或“检查并修改”时才切换到 Audit。
 
 <a id="gallery"></a>
-## 设计参考库接口（待建）
+## 设计参考库结构
 
-`shared/gallery/` 由索引文件、参考条目与图像资源组成。索引按风格名称与视觉问题两类入口指向条目，条目内再链接或内嵌对应资源。每条参考条目使用统一字段：来源与出处、适用媒介与画面状态、图像资源相对路径（或外部来源说明）、供 Guide 与 Audit 分别引用的要点位置。
+`shared/gallery/` 只维护一套索引：`index.md` 与 `entries/` 下的参考条目文件（以及可选的随包图像资源），不拆多份索引、不把全部条目正文重复进索引文件。
 
-参考库只在角色入口的“设计参考”条件行命中时读取，经索引定位到具体条目，不作为每次审查的必读文件。能合法随包分发的图像放入 `shared/gallery/` 内并随包映射；不能随包分发的图像只记录外部来源与文字要点。运行时链接不得指向仓库外目录、本机私人路径或研究文档。
+- `index.md` 提供按真实任务与按视觉问题两个定位表及条目目录，链接到 `entries/` 中的具体条目文件；条目不直接链接任何角色方法文件。
+- 每个 `entries/*.md` 条目使用统一字段：`来源与出处`、`适用任务与界面类别`（区分产品 UI、品牌/营销 UI、个人/编辑排印）、`图像资源`（图像相对路径或外部原图位置说明）、`该翻哪一章`（带编号的一手原文直达链接与具体小节名）、`Guide 引用位置`、`Audit 引用位置`。条目只记录任务、章节与位置指针，不写风格关键词摘要。
+- 参考库只在角色入口的“设计参考”条件行命中时经 `index.md` 定位读取，随后由角色直接打开条目内的一手外部原文链接阅读，不作为每次任务必读文件。能合法随包分发的图像放入 `shared/gallery/` 内随包映射；不能确认版权可随包分发的图像仅记录外部来源。运行时本地相对链接不得指向仓库外目录、本机私人路径或研究文档；外部一手原文使用 http/https 链接。
 
 <a id="context"></a>
 ## 操作交接与恢复
@@ -96,10 +98,16 @@
 
 源码保存各角色入口、方法与一份共享资源。独立包只携带本角色与用到的共享资源，并保证本角色任务可独立完成；组合包携带两个角色与共享资源。运行时不得依赖仓库外相邻目录或另一独立安装位置。
 
-| 源码相对路径 | 独立 Audit 包 | 组合包 |
-| --- | --- | --- |
-| `skills/ui-design-audit/SKILL.md` | `SKILL.md` | `roles/audit/SKILL.md` |
-| `skills/ui-design-audit/references/` | `references/` | `roles/audit/references/` |
-| `shared/`（本阶段为 `shared/standards/`） | `shared/` 对应子目录 | `shared/` 对应子目录 |
+| 源码相对路径 | 独立 Audit 包 | 独立 Guide 包 | 组合包 |
+| --- | --- | --- | --- |
+| `SKILL.md` | 不带 | 不带 | `SKILL.md` |
+| `skills/ui-design-audit/SKILL.md` | `SKILL.md` | 不带 | `roles/audit/SKILL.md` |
+| `skills/ui-design-audit/references/` | `references/` | 不带 | `roles/audit/references/` |
+| `skills/ui-design-guide/SKILL.md` | 不带 | `SKILL.md` | `roles/guide/SKILL.md` |
+| `skills/ui-design-guide/references/` | 不带 | `references/` | `roles/guide/references/` |
+| `shared/`（`standards/` 与 `gallery/`） | `shared/` 对应子目录 | `shared/` 对应子目录 | `shared/` 对应子目录 |
+| `LICENSE` | `LICENSE` | `LICENSE` | `LICENSE` |
 
-Guide 的独立包与组合包按相同规则映射。打包时先确定源文件与目标文件对应关系，再按引用者的新位置重算所有相对链接并保留锚点片段；把共享原文嵌入入口时清理重复定义锚点，由构建检查确认编号唯一定义处仍在 `shared/` 原文。分发前在目标布局中逐一检查加载表路径、条件依赖与正文锚点可达，并确认没有指向尚未交付文件的运行时链接。
+`docs/`、`scripts/`、研究材料与维护工具文件不进入任何安装包。独立包在包根保留 `SKILL.md` YAML frontmatter，可单独作为 Skill 安装；组合包根 `SKILL.md` 保留 frontmatter，角色入口映射到 `roles/<role>/SKILL.md` 时去掉 YAML frontmatter，只保留正文指令。打包时先确定源文件与目标文件对应关系，再按引用者的新位置重算所有相对链接并保留锚点片段；本架构不嵌入共享正文，编号唯一定义处保留在 `shared/` 与所属角色文件原文中。
+
+构建与校验由 `scripts/package_skills.py`（仅 Python 标准库）执行：`python3 scripts/package_skills.py check` 校验源码入口、边界、编号唯一、显式锚点与相对链接；`python3 scripts/package_skills.py build` 构建独立 Audit、独立 Guide 与组合三个安装包（输出安装目录与 `.zip`），并分别在源码、暂存目录和解压后的 zip 三层验证所有本地链接与锚点在包内可达、编号唯一、无 `docs/` 与私人材料、无未交付依赖。
